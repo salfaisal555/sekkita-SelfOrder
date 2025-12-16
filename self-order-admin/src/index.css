@@ -1,0 +1,79 @@
+/* self-order-admin/src/index.css */
+
+/* Definisikan variabel warna agar konsisten */
+:root {
+  --primary-color: #6a1b9a; /* Ungu dari logo Diki*hi */
+  --secondary-color: #f3e5f5; /* Ungu muda */
+  --text-color: #333;
+  --background-color: #f8f9fa; /* Abu-abu muda untuk admin */
+  --card-background: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Kustomisasi Bootstrap */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.btn-primary:hover {
+  background-color: #4a148c; /* Ungu lebih gelap */
+  border-color: #4a148c;
+}
+.btn-outline-warning {
+  color: #ffa000;
+  border-color: #ffa000;
+}
+.btn-outline-warning:hover {
+  background-color: #ffa000;
+  color: white;
+}
+.btn-outline-danger {
+  color: #d32f2f;
+  border-color: #d32f2f;
+}
+.btn-outline-danger:hover {
+  background-color: #d32f2f;
+  color: white;
+}
+.navbar-dark {
+  background-color: var(--primary-color) !important;
+}
+/* self-order-admin/src/index.css (paling bawah) */
+
+/* CSS untuk Print */
+@media print {
+  /* Sembunyikan semua elemen KECUALI area laporan */
+  body * {
+    visibility: hidden;
+  }
+
+  #report-content,
+  #report-content * {
+    visibility: visible;
+  }
+
+  /* Atur agar area laporan mengisi seluruh halaman */
+  #report-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* Hapus bayangan & border untuk cetakan bersih */
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
